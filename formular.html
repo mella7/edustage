@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontaktformular - Institut Mikaels</title>
+  <style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f9f9f9;
+    }
+
+    .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 20px;
+        background-color: white;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+    }
+
+    .logo img {
+        width: 50px;
+        height: 50px;
+        margin-right: 10px;
+    }
+
+    .contact-details {
+        font-size: 0.9em;
+        text-align: right;
+    }
+    .contact-details p {
+        margin: 2px 0;
+    }
+
+    .consultation-form {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        background-color: white;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    .btn-black {
+        background-color: #000;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        width: 100%;
+    }
+
+    h2, p {
+        text-align: center;
+    }
+
+    .btn-black[disabled] {
+        cursor: not-allowed;
+        opacity: 0.7;
+    }
+
+    .spinner {
+        width: 16px;
+        height: 16px;
+        border: 2px solid white;
+        border-radius: 50%;
+        border-top: 2px solid transparent;
+        animation: spin 1s linear infinite;
+        margin-left: 10px;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    .notification {
+        display: none;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 15px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+
+    .contact-info {
+        margin-top: 20px;
+        text-align: center;
+        padding: 10px;
+        font-size: 0.9em;
+    }
+
+    h2, p {
+        text-align: center;
+    }
+  </style>
+</head>
+<body>
+     <!-- Header -->
+     <div class="header">
+        <a href="index.html" class="logo" style="display: flex; align-items: center; text-decoration: none; color: inherit;">
+            <img src="image/photo1.png" style="width: 90px; height: 50px;" alt="Mikaels Logo">
+            <strong>Institut Mikaels</strong>
+        </a>
+        <div class="contact-details">
+            <p>12 Rue du Lac Turkana, Tunis</p>
+            <p>info@mikaels.com</p>
+            <p>+216 99 008 008</p>
+        </div>
+    </div>
+    
+    <!-- Form -->
+    <div class="consultation-form">
+        <h2>Kontaktieren Sie uns!</h2>
+        <p>* Pflichtfeld</p>
+
+        <!-- Notification -->
+        <div id="notification" class="notification"></div>
+
+        <form id="contactForm">
+            <div class="form-group">
+                <label>Firma *</label>
+                <input type="text" id="firma" required>
+            </div>
+            <div class="form-group">
+                <label>Position *</label>
+                <input type="text" id="position" required>
+            </div>
+            <div class="form-group">
+                <label>Anrede *</label>
+                <select id="anrede" required>
+                    <option>Frau</option>
+                    <option>Herr</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" id="name" required>
+            </div>
+            <div class="form-group">
+                <label>Telefonnummer *</label>
+                <input type="tel" id="telefonnummer" required>
+            </div>
+            <div class="form-group">
+                <label>E-mail *</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label>Branche *</label>
+                <input type="text" id="branche" required>
+            </div>
+            <div class="form-group">
+                <label>Berufsprofil</label>
+                <input type="text" id="berufsprofil" required>
+            </div>
+            <div class="form-group">
+                <label>Standort(e)</label>
+                <input type="text" id="standorte" required>
+            </div>
+            <div class="form-group">
+                <label>Suchen Sie *</label>
+                <select id="suchen" required>
+                    <option>... einen Auszubildenen?</option>
+                    <option>... eine Fachkraft?</option>
+                    <option>... beides?</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-black">Senden</button>
+        </form>
+    </div>
+
+    <script>
+        const notification = document.getElementById('notification');
+
+        function showNotification(message, type) {
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.style.display = 'block';
+            scrollToNotification(); // Défiler vers la notification
+        }
+
+        function scrollToNotification() {
+            notification.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function handleSubmit(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('telefonnummer').value;
+
+            // Validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const phoneRegex = /^[0-9]{8,}$/;
+
+            if (!emailRegex.test(email)) {
+                showNotification('Adresse email invalide!', 'error');
+                return;
+            }
+
+            if (!phoneRegex.test(phone)) {
+                showNotification('Le numéro doit contenir au moins 8 chiffres.', 'error');
+                return;
+            }
+
+            const formData = {
+                firma: document.getElementById('firma').value,
+                position: document.getElementById('position').value,
+                anrede: document.getElementById('anrede').value,
+                name: document.getElementById('name').value,
+                telefonnummer: phone,
+                email: email,
+                branche: document.getElementById('branche').value,
+                berufsprofil: document.getElementById('berufsprofil').value,
+                standorte: document.getElementById('standorte').value,
+                suchen: document.getElementById('suchen').value,
+            };
+
+            const response = await fetch('http://localhost:3000/send-formular', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData),
+            });
+
+            if (response.ok) {
+                showNotification('Formulaire envoyé avec succès!', 'success');
+            } else {
+                showNotification('Erreur lors de l’envoi du formulaire.', 'error');
+            }
+        }
+
+        document.getElementById('contactForm').addEventListener('submit', handleSubmit);
+    </script>
+</body>
+</html>
