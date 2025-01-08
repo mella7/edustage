@@ -223,7 +223,7 @@
                 level: document.getElementById('level').value,
                 remarks: document.getElementById('remarks').value,
             };
-            await fetch('http://localhost:3000/send-etudier', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(formData) });
+            await fetch('https://edustage-khaki.vercel.app/send-etudier', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(formData) });
             notification.textContent = 'Inscription envoyée avec succès!';
             notification.className = 'notification success';
             notification.style.display = 'block';
